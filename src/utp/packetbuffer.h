@@ -7,8 +7,13 @@
 #ifndef UTP_PACKETBUFFER_H_
 #define UTP_PACKETBUFFER_H_
 
+#include <cstddef>
+
 #include <QByteArrayView>
 #include <QSharedPointer>
+#include <QSpan>
+
+#include "utpprotocol.h"
 #include <ktorrent_export.h>
 #include <util/bufferpool.h>
 #include <util/circularbuffer.h>
@@ -36,7 +41,7 @@ public:
      * */
     [[nodiscard]] bool isEmpty() const
     {
-        return size == 0;
+        return m_packet.isEmpty();
     }
 
     /*!
@@ -50,9 +55,9 @@ public:
     /*!
      * Get a pointer to the extension data.
      */
-    bt::Uint8 *extensionData()
+    QSpan<std::byte> extensionData()
     {
-        return extension;
+        return m_packet.isEmpty() ? m_packet : m_packet.subspan(Header::size(), m_extension_size);
     }
 
     /*!
@@ -84,9 +89,9 @@ public:
     /*!
      * Get the data pointer.
      */
-    [[nodiscard]] const bt::Uint8 *data() const
+    [[nodiscard]] const std::byte *data() const
     {
-        return header;
+        return m_packet.data();
     }
 
     /*!
@@ -94,7 +99,7 @@ public:
      */
     [[nodiscard]] bt::Uint32 bufferSize() const
     {
-        return size;
+        return m_packet.size();
     }
 
     /*!
@@ -102,7 +107,7 @@ public:
      */
     [[nodiscard]] bt::Uint32 payloadSize() const
     {
-        return payload ? (buffer->data() + MAX_SIZE) - payload : 0;
+        return m_payload_size;
     }
 
     /*!
@@ -110,17 +115,16 @@ public:
      */
     [[nodiscard]] bt::Uint32 headRoom() const
     {
-        return payload ? payload - buffer->data() : MAX_SIZE;
+        return buffer->size() - m_payload_size;
     }
 
     static const bt::Uint32 MAX_SIZE = 1500;
 
 private:
     QSharedPointer<bt::Buffer> buffer;
-    bt::Uint8 *header;
-    bt::Uint8 *extension;
-    bt::Uint8 *payload;
-    bt::Uint32 size;
+    QSpan<std::byte> m_packet;
+    qsizetype m_extension_size = 0;
+    qsizetype m_payload_size = 0;
 
     static bt::BufferPool::Ptr pool;
 };

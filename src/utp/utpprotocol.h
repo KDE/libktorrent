@@ -52,7 +52,10 @@ struct KTORRENT_EXPORT Header {
 
     void read(QByteArrayView data);
     void write(QSpan<std::byte> data) const;
-    static bt::Uint32 size();
+    constexpr static bt::Uint32 size()
+    {
+        return 20;
+    }
 };
 
 /*!

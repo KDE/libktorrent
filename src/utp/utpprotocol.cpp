@@ -53,11 +53,6 @@ void Header::write(QSpan<std::byte> data) const
     bt::WriteUint16(data, 18, ack_nr);
 }
 
-bt::Uint32 Header::size()
-{
-    return 20;
-}
-
 PacketParser::PacketParser(QByteArrayView pkt)
     : packet(pkt)
     , sack_found(false)

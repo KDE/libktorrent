@@ -15,10 +15,6 @@ namespace utp
 bt::BufferPool::Ptr PacketBuffer::pool;
 
 PacketBuffer::PacketBuffer()
-    : header(nullptr)
-    , extension(nullptr)
-    , payload(nullptr)
-    , size(0)
 {
     if (!pool) {
         pool = bt::BufferPool::Ptr(new bt::BufferPool());
@@ -42,20 +38,11 @@ bool PacketBuffer::setHeader(const Header &hdr, bt::Uint32 extension_length)
         return false;
     }
 
-    if (payload) {
-        header = payload - Header::size() - extension_length;
-    } else {
-        header = buffer->data();
-    }
+    // NOTE: payload is written first to the end of the buffer to allow writing headers in front of it.
+    m_packet = as_writable_bytes(QSpan{*buffer}).last(Header::size() + extension_length + m_payload_size);
 
-    hdr.write(as_writable_bytes(QSpan{header, Header::size()}));
-    extension = header + Header::size();
-    if (payload) {
-        size = (buffer->data() + MAX_SIZE) - header;
-    } else {
-        size = Header::size() + extension_length;
-    }
-
+    hdr.write(m_packet.first(Header::size()));
+    m_extension_size = extension_length;
     return true;
 }
 
@@ -67,11 +54,10 @@ bt::Uint32 PacketBuffer::fillData(bt::CircularBuffer &cbuf, bt::Uint32 to_read)
     }
 
     // Data is put at the end of the buffer, so we can put headers easily in front of it
-    payload = (buffer->data() + MAX_SIZE) - to_read;
-    cbuf.read(as_writable_bytes(QSpan{payload, to_read}));
-    size = to_read;
+    m_packet = as_writable_bytes(QSpan{*buffer}).last(to_read);
+    cbuf.read(m_packet);
+    m_payload_size = m_packet.size();
 
-    header = extension = payload;
     return to_read;
 }
 
@@ -81,17 +67,15 @@ bt::Uint32 PacketBuffer::fillData(QByteArrayView data)
         data = data.first(MAX_SIZE);
     }
 
-    payload = (buffer->data() + MAX_SIZE) - data.size();
-    memcpy(payload, data.data(), data.size());
-    header = extension = payload;
-    size = data.size();
+    m_packet = as_writable_bytes(QSpan{*buffer}).last(data.size());
+    memcpy(m_packet.data(), data.data(), data.size());
+    m_payload_size = m_packet.size();
     return data.size();
 }
 
 void PacketBuffer::fillDummyData(bt::Uint32 amount)
 {
-    header = extension = payload = (buffer->data() + MAX_SIZE) - amount;
-    size += amount;
+    m_packet = as_writable_bytes(QSpan{*buffer}).last(amount);
 }
 
 } /* namespace utp */

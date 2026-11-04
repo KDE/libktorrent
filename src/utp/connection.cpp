@@ -14,6 +14,7 @@
 #include <QThread>
 #include <climits>
 #include <ctime>
+#include <util/endian.h>
 #include <util/functions.h>
 #include <util/log.h>
 #include <util/sha1hash.h>
@@ -314,11 +315,13 @@ void Connection::sendPacket(Uint32 type, Uint16 p_ack_nr)
     packet.setHeader(hdr, extension_length);
 
     if (extension_length > 0) {
-        bt::Uint8 *ptr = packet.extensionData();
+        const auto ext_data = packet.extensionData();
         SelectiveAck sack;
-        sack.extension = ptr[0] = 0;
-        sack.length = ptr[1] = extension_length - 2;
-        sack.bitmask = ptr + 2;
+        sack.extension = 0;
+        sack.length = extension_length - 2;
+        sack.bitmask = reinterpret_cast<Uint8 *>(ext_data.data()) + 2;
+        bt::WriteUint8(ext_data, 0, sack.extension);
+        bt::WriteUint8(ext_data, 1, sack.length);
         local_wnd->fillSelectiveAck(&sack);
     }
 
@@ -471,11 +474,13 @@ void Connection::sendDataPacket(PacketBuffer &packet, Uint16 seq_nr, const utp::
     }
 
     if (extension_length > 0) {
-        bt::Uint8 *ptr = packet.extensionData();
+        const auto ext_data = packet.extensionData();
         SelectiveAck sack;
-        sack.extension = ptr[0] = 0;
-        sack.length = ptr[1] = extension_length - 2;
-        sack.bitmask = ptr + 2;
+        sack.extension = 0;
+        sack.length = extension_length - 2;
+        sack.bitmask = reinterpret_cast<Uint8 *>(ext_data.data()) + 2;
+        bt::WriteUint8(ext_data, 0, sack.extension);
+        bt::WriteUint8(ext_data, 1, sack.length);
         local_wnd->fillSelectiveAck(&sack);
     }
 
