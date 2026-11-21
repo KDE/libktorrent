@@ -102,10 +102,6 @@ else()
 endif()
 
 kde_enable_exceptions()
-add_definitions(
-  -DQT_NO_CAST_TO_BYTEARRAY
-  -DQT_USE_FAST_OPERATOR_PLUS
-)
 add_definitions(-DTRANSLATION_DOMAIN="libktorrent6")
 
 # check for 64 bit file I/O functions
