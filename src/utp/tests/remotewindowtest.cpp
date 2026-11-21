@@ -5,6 +5,7 @@
 */
 
 #include <QObject>
+#include <QSet>
 #include <QTest>
 
 #include <util/functions.h>

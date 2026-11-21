@@ -10,6 +10,7 @@
 #include <cstddef>
 
 #include <QHostAddress>
+#include <QMap>
 #include <QRandomGenerator>
 #include <QtAssert>
 
