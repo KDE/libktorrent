@@ -111,7 +111,7 @@ bool ServerSocket::bind(const net::Address &addr)
     return false;
 }
 
-void ServerSocket::readyToAccept(int)
+void ServerSocket::readyToAccept()
 {
     net::Address addr;
     const int fd = d->sock->accept(addr);
@@ -120,7 +120,7 @@ void ServerSocket::readyToAccept(int)
     }
 }
 
-void ServerSocket::readyToRead(int)
+void ServerSocket::readyToRead()
 {
     net::Address addr;
     bt::Uint32 ba = 0;
@@ -151,7 +151,7 @@ void ServerSocket::setReadNotificationsEnabled(bool on)
     }
 }
 
-void ServerSocket::readyToWrite(int)
+void ServerSocket::readyToWrite()
 {
     d->dhandler->readyToWrite(this);
 }

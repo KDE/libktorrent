@@ -135,9 +135,9 @@ public:
     bool setTOS(unsigned char type_of_service);
 
 private Q_SLOTS:
-    void readyToAccept(int fd);
-    void readyToRead(int fd);
-    void readyToWrite(int fd);
+    void readyToAccept();
+    void readyToRead();
+    void readyToWrite();
 
 private:
     class Private;
