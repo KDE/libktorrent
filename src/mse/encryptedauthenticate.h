@@ -6,12 +6,14 @@
 #ifndef MSEENCRYPTEDAUTHENTICATE_H
 #define MSEENCRYPTEDAUTHENTICATE_H
 
+#include <array>
+#include <cstddef>
+#include <memory>
+
 #include "bigint.h"
 #include <peer/authenticate.h>
 #include <util/constants.h>
 #include <util/sha1hash.h>
-
-#include <memory>
 
 namespace mse
 {
@@ -59,7 +61,7 @@ private:
     BigInt xa, ya, s, skey, yb;
     State state;
     std::unique_ptr<RC4Encryptor> our_rc4;
-    bt::Uint8 buf[MAX_EA_BUF_SIZE];
+    std::array<std::byte, MAX_EA_BUF_SIZE> buf;
     bt::Uint32 buf_size;
     bt::Uint32 vc_off;
     bt::Uint32 dec_bytes;

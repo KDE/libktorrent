@@ -72,7 +72,7 @@ void EncryptedAuthenticate::handleYB()
     }
 
     // read Yb
-    yb = BigInt::fromBuffer(QByteArrayView{buf, 96});
+    yb = BigInt::fromBuffer(QByteArrayView{buf}.first(96));
 
     // calculate s
     s = mse::DHSecret(xa, yb);
@@ -126,14 +126,14 @@ void EncryptedAuthenticate::handleYB()
 
 void EncryptedAuthenticate::findVC()
 {
-    std::byte vc[8]{};
+    std::array<std::byte, 8> vc{};
 
     RC4Encryptor rc4(enc, dec);
     rc4.encryptReplace(vc);
 
     const Uint32 max_i = buf_size - 8;
     for (Uint32 i = 96; i < max_i; i++) {
-        if (vc[0] == std::byte{buf[i]} && memcmp(buf + i, vc, 8) == 0) {
+        if (vc[0] == std::byte{buf[i]} && (QByteArrayView{buf}.sliced(i, 8) == vc)) {
             state = State::FOUND_VC;
             vc_off = i;
             handleCryptoSelect();
@@ -155,10 +155,10 @@ void EncryptedAuthenticate::handleCryptoSelect()
     }
 
     // now decrypt the first 14 bytes
-    our_rc4->decrypt(as_writable_bytes(QSpan{buf}).subspan(vc_off, 14));
+    our_rc4->decrypt(QSpan{buf}.subspan(vc_off, 14));
     // check the VC
     for (Uint32 i = vc_off; i < vc_off + 8; i++) {
-        if (buf[i]) {
+        if (buf[i] != std::byte{0}) {
             Out(SYS_CON | LOG_DEBUG) << "Invalid VC " << endl;
             onFinish(false);
             return;
@@ -186,7 +186,7 @@ void EncryptedAuthenticate::handleCryptoSelect()
 void EncryptedAuthenticate::handlePadD()
 {
     // decrypt the padding
-    our_rc4->decrypt(as_writable_bytes(QSpan{buf}).subspan(vc_off + 14, pad_D_len));
+    our_rc4->decrypt(QSpan{buf}.subspan(vc_off + 14, pad_D_len));
 
     if (crypto_select & 0x00000001) { // plain_text selected
         our_rc4.reset();
@@ -202,7 +202,7 @@ void EncryptedAuthenticate::handlePadD()
     // if we have read more then the crypto handshake, reinsert it
     if (buf_size > vc_off + 14 + pad_D_len) {
         const Uint32 off = vc_off + 14 + pad_D_len;
-        sock->setReinstertedData(QByteArrayView{buf, buf_size}.sliced(off));
+        sock->setReinstertedData(QByteArrayView{buf}.first(buf_size).sliced(off));
         Authenticate::onReadyRead();
     }
 }
@@ -249,7 +249,7 @@ void EncryptedAuthenticate::onReadyRead()
             ba = (vc_off + 14 + pad_D_len) - buf_size;
         }
         // read data
-        buf_size += sock->readData(as_writable_bytes(QSpan{buf}).subspan(buf_size, ba));
+        buf_size += sock->readData(QSpan{buf}.subspan(buf_size, ba));
     }
 
     switch (state) {
