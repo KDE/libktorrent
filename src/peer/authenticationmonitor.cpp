@@ -19,10 +19,6 @@ AuthenticationMonitor::AuthenticationMonitor()
 {
 }
 
-AuthenticationMonitor::~AuthenticationMonitor()
-{
-}
-
 void AuthenticationMonitor::clear()
 {
     std::list<AuthenticateBase *>::iterator itr = auths.begin();
@@ -61,7 +57,7 @@ void AuthenticationMonitor::update()
         return;
     }
 
-    reset();
+    m_poll.reset();
 
     std::list<AuthenticateBase *>::iterator itr = auths.begin();
     while (itr != auths.end()) {
@@ -74,15 +70,15 @@ void AuthenticationMonitor::update()
             if (socket) {
                 net::SocketDevice *dev = socket->socketDevice();
                 if (dev) {
-                    const net::Poll::Mode m = socket->connecting() ? Poll::Mode::OUTPUT : Poll::Mode::INPUT;
-                    dev->prepare(this, m);
+                    const net::Poll::Mode m = socket->connecting() ? net::Poll::Mode::OUTPUT : net::Poll::Mode::INPUT;
+                    dev->prepare(&m_poll, m);
                 }
             }
             ++itr;
         }
     }
 
-    if (poll(50)) {
+    if (m_poll.poll(50)) {
         handleData();
     }
 }
@@ -99,8 +95,8 @@ void AuthenticationMonitor::handleData()
             mse::EncryptedPacketSocket *socket = ab->getSocket();
             if (socket) {
                 const net::SocketDevice *dev = socket->socketDevice();
-                const bool r = dev && dev->ready(this, Poll::Mode::INPUT);
-                const bool w = dev && dev->ready(this, Poll::Mode::OUTPUT);
+                const bool r = dev && dev->ready(&m_poll, net::Poll::Mode::INPUT);
+                const bool w = dev && dev->ready(&m_poll, net::Poll::Mode::OUTPUT);
                 if (r) {
                     ab->onReadyRead();
                 }

@@ -21,17 +21,16 @@ class AuthenticateBase;
 
     \brief Singleton that monitors ongoing authentication attempts.
 */
-class KTORRENT_EXPORT AuthenticationMonitor : public net::Poll
+class KTORRENT_EXPORT AuthenticationMonitor
 {
     std::list<AuthenticateBase *> auths;
+    net::Poll m_poll;
 
     static AuthenticationMonitor self;
 
     AuthenticationMonitor();
 
 public:
-    ~AuthenticationMonitor() override;
-
     /*!
      * Add a new AuthenticateBase object.
      * \param s
