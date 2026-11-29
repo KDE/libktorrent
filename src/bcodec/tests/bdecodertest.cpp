@@ -14,6 +14,7 @@
 using namespace Qt::Literals::StringLiterals;
 
 constexpr bool verbose = true;
+constexpr auto max_depth = 256;
 
 class BDecoderTest : public QEventLoop
 {
@@ -138,6 +139,35 @@ private Q_SLOTS:
             error = true;
         }
         QVERIFY(!error);
+    }
+
+    void testDecodeUpToMaxDepth()
+    {
+        QByteArray buffer{max_depth, 'l'};
+        buffer += QByteArray{max_depth, 'e'};
+        bt::BDecoder dec(buffer, false);
+        try {
+            const auto dict = dec.decodeList();
+            QVERIFY(dict);
+        } catch (const bt::Error &e) {
+            bt::Out(SYS_GEN | LOG_NOTICE) << e.toString() << bt::endl;
+            QVERIFY(false);
+        }
+    }
+
+    void testExceedsMaxDepth()
+    {
+        QByteArray buffer{max_depth + 1, 'l'};
+        buffer += QByteArray{max_depth + 1, 'e'};
+        bt::BDecoder dec(buffer, false);
+        bool error = false;
+        try {
+            QCOMPARE(dec.decodeList(), nullptr);
+        } catch (const bt::Error &e) {
+            bt::Out(SYS_GEN | LOG_NOTICE) << e.toString() << bt::endl;
+            error = true;
+        }
+        QVERIFY(error);
     }
 };
 

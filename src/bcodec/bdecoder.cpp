@@ -11,6 +11,8 @@
 
 using namespace Qt::Literals::StringLiterals;
 
+constexpr auto MAX_DEPTH = 256;
+
 namespace bt
 {
 BDecoder::BDecoder(QByteArrayView data, bool verbose)
@@ -27,6 +29,11 @@ std::unique_ptr<BNode> BDecoder::decode()
 {
     if (pos >= (Uint32)data.size()) {
         return nullptr;
+    }
+
+    // Depth starts at 0 so check equality too.
+    if (level >= MAX_DEPTH) {
+        throw Error(i18n("Decode error: stack overflow"));
     }
 
     if (data[pos] == 'd') {
