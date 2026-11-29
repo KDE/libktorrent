@@ -8,12 +8,13 @@
 #define NETSOCKS_H
 
 #include <ktorrent_export.h>
-#include <mse/encryptedpacketsocket.h>
 #include <net/address.h>
 #include <net/addressresolver.h>
 
 namespace net
 {
+class SocketDevice;
+
 /*!
  * \headerfile net/socks.h
  * \author Joris Guisson
@@ -52,7 +53,7 @@ public:
         FAILED,
     };
 
-    Socks(mse::EncryptedPacketSocket *sock, const Address &dest);
+    Socks(SocketDevice *sock, const Address &dest);
     ~Socks() override;
 
     /*!
@@ -127,7 +128,7 @@ private:
         CONNECT_REQUEST_SENT,
     };
 
-    mse::EncryptedPacketSocket *sock;
+    SocketDevice *sock;
     Address dest;
     State state;
     SetupState internal_state;

@@ -25,7 +25,7 @@ QString Socks::socks_password;
 bool Socks::socks_server_addr_resolved = false;
 net::Address Socks::socks_server_addr;
 
-Socks::Socks(mse::EncryptedPacketSocket *sock, const Address &dest)
+Socks::Socks(SocketDevice *sock, const Address &dest)
     : sock(sock)
     , dest(dest)
     , state(State::IDLE)
@@ -76,7 +76,7 @@ Socks::State Socks::setup()
         state = State::CONNECTING_TO_HOST;
         sock->setRemoteAddress(dest);
         return sendAuthRequest();
-    } else if (sock->connecting()) {
+    } else if (sock->state() == SocketDevice::State::CONNECTING) {
         return state;
     } else {
         state = State::FAILED;
@@ -136,7 +136,7 @@ Socks::State Socks::sendAuthRequest()
         req.methods[0] = socks5::AuthMethod::NONE; // No authentication
         req.methods[1] = socks5::AuthMethod::USERNAME_PASSWORD; // Username and password
         req.methods[2] = socks5::AuthMethod::GSSAPI; // GSSAPI
-        sock->sendData(QByteArrayView{reinterpret_cast<const Uint8 *>(&req), req.size()});
+        sock->send(QByteArrayView{reinterpret_cast<const Uint8 *>(&req), req.size()});
         internal_state = SetupState::AUTH_REQUEST_SENT;
     } else {
         if (dest.protocol() == QAbstractSocket::IPv6Protocol) {
@@ -154,7 +154,7 @@ Socks::State Socks::sendAuthRequest()
         quint32 ip = htonl(dest.toIPv4Address());
         memcpy(req.ip, &ip, 4);
         strcpy(req.user_id, "KTorrent");
-        sock->sendData(QByteArrayView{reinterpret_cast<const Uint8 *>(&req), req.size()});
+        sock->send(QByteArrayView{reinterpret_cast<const Uint8 *>(&req), req.size()});
         internal_state = SetupState::CONNECT_REQUEST_SENT;
         // Out(SYS_CON|LOG_DEBUG) << "SOCKSV4 send connect" << endl;
     }
@@ -164,8 +164,8 @@ Socks::State Socks::sendAuthRequest()
 Socks::State Socks::handleAuthReply()
 {
     socks5::AuthReply reply;
-    if (sock->readData(as_writable_bytes(QSpan{&reply, 1})) != sizeof(socks5::AuthReply)) {
-        // Out(SYS_CON|LOG_DEBUG) << "sock->readData socks5::AuthReply size not ok" << endl;
+    if (sock->recv(as_writable_bytes(QSpan{&reply, 1})) != sizeof(socks5::AuthReply)) {
+        // Out(SYS_CON|LOG_DEBUG) << "sock->recv socks5::AuthReply size not ok" << endl;
         state = State::FAILED;
         return state;
     }
@@ -204,7 +204,7 @@ void Socks::sendUsernamePassword()
     buffer[off++] = pwd.size();
     memcpy(buffer.data() + off, pwd.constData(), pwd.size());
     off += pwd.size();
-    sock->sendData(QByteArrayView{buffer}.first(off));
+    sock->send(QByteArrayView{buffer}.first(off));
     internal_state = SetupState::USERNAME_AND_PASSWORD_SENT;
 }
 
@@ -212,8 +212,8 @@ Socks::State Socks::handleUsernamePasswordReply()
 {
     //  Out(SYS_CON|LOG_DEBUG) << "Socks: handleUsernamePasswordReply " << endl;
     std::byte reply[2];
-    if (sock->readData(reply) != 2) {
-        // Out(SYS_CON|LOG_DEBUG) << "sock->readData UPWReply size not ok" << endl;
+    if (sock->recv(reply) != 2) {
+        // Out(SYS_CON|LOG_DEBUG) << "sock->recv UPWReply size not ok" << endl;
         state = State::FAILED;
         return state;
     }
@@ -248,7 +248,7 @@ void Socks::sendConnectRequest()
         len += 16;
         req.address_type = socks5::AddressType::ADDR_IPV6;
     }
-    sock->sendData(QByteArrayView{reinterpret_cast<const Uint8 *>(&req), len});
+    sock->send(QByteArrayView{reinterpret_cast<const Uint8 *>(&req), len});
     internal_state = SetupState::CONNECT_REQUEST_SENT;
 }
 
@@ -257,8 +257,8 @@ Socks::State Socks::handleConnectReply()
     if (version == 4) {
         // Out(SYS_CON|LOG_DEBUG) << "SOCKSV4 handleConnectReply" << endl;
         socks4::ConnectReply reply;
-        if (sock->readData(as_writable_bytes(QSpan{&reply, 1})) != sizeof(socks4::ConnectReply)) {
-            //  Out(SYS_CON|LOG_DEBUG) << "sock->readData socks4::ConnectReply size not ok" << endl;
+        if (sock->recv(as_writable_bytes(QSpan{&reply, 1})) != sizeof(socks4::ConnectReply)) {
+            //  Out(SYS_CON|LOG_DEBUG) << "sock->recv socks4::ConnectReply size not ok" << endl;
             state = State::FAILED;
             return state;
         }
@@ -275,8 +275,8 @@ Socks::State Socks::handleConnectReply()
     }
 
     socks5::ConnectReply reply;
-    if (sock->readData(as_writable_bytes(QSpan{&reply, 1})) != sizeof(socks5::ConnectReply)) {
-        // Out(SYS_CON|LOG_DEBUG) << "sock->readData socks5::ConnectReply size not ok" << endl;
+    if (sock->recv(as_writable_bytes(QSpan{&reply, 1})) != sizeof(socks5::ConnectReply)) {
+        // Out(SYS_CON|LOG_DEBUG) << "sock->recv socks5::ConnectReply size not ok" << endl;
         state = State::FAILED;
         return state;
     }
@@ -290,7 +290,7 @@ Socks::State Socks::handleConnectReply()
     Uint32 ba = sock->bytesAvailable();
     if (reply.address_type == socks5::AddressType::ADDR_IPV4) {
         std::byte addr[6]; // IP and port
-        if (ba < 6 || sock->readData(addr) != 6) {
+        if (ba < 6 || sock->recv(addr) != 6) {
             // Out(SYS_CON|LOG_DEBUG) << "Failed to read IPv4 address : " << endl;
             state = State::FAILED;
             return state;
@@ -301,7 +301,7 @@ Socks::State Socks::handleConnectReply()
         }
     } else if (reply.address_type == socks5::AddressType::ADDR_IPV6) {
         std::byte addr[18]; // IP and port
-        if (ba < 18 || sock->readData(addr) != 18) {
+        if (ba < 18 || sock->recv(addr) != 18) {
             // Out(SYS_CON|LOG_DEBUG) << "Failed to read IPv6 address : " << endl;
             state = State::FAILED;
             return state;
@@ -312,14 +312,14 @@ Socks::State Socks::handleConnectReply()
         }
     } else if (reply.address_type == socks5::AddressType::ADDR_DOMAIN) {
         Uint8 len{};
-        if (ba == 0 || sock->readData(as_writable_bytes(QSpan{&len, 1})) != 1) {
+        if (ba == 0 || sock->recv(as_writable_bytes(QSpan{&len, 1})) != 1) {
             // Out(SYS_CON|LOG_DEBUG) << "Failed to read domain name length " << endl;
             state = State::FAILED;
             return state;
         }
         ba = sock->bytesAvailable();
         std::byte tmp[256];
-        if (ba < len || sock->readData(QSpan{tmp}.first(len)) != len) {
+        if (ba < len || sock->recv(QSpan{tmp}.first(len)) != len) {
             // Out(SYS_CON|LOG_DEBUG) << "Failed to read domain name" << endl;
             state = State::FAILED;
             return state;

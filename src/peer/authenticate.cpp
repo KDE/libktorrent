@@ -28,7 +28,7 @@ Authenticate::Authenticate(const net::Address &addr, TransportProtocol proto, co
 
     Out(SYS_CON | LOG_NOTICE) << "Initiating connection to " << addr.toString() << " via (" << (proto == TCP ? "TCP" : "UTP") << ")" << endl;
     if (net::Socks::enabled()) {
-        socks = std::make_unique<net::Socks>(sock.get(), addr);
+        socks = std::make_unique<net::Socks>(sock->socketDevice(), addr);
         switch (socks->setup()) {
         case net::Socks::State::FAILED:
             Out(SYS_CON | LOG_NOTICE) << "Failed to connect to " << addr.toString() << " via socks server " << endl;
