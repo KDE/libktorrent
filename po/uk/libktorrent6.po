@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libktorrent5\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-21 01:11+0000\n"
+"POT-Creation-Date: 2026-12-01 00:59+0000\n"
 "PO-Revision-Date: 2015-06-25 19:31+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <kde-i18n-uk@kde.org>\n"
@@ -20,28 +20,34 @@ msgstr ""
 "%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Lokalize 1.5\n"
 
-#: src/bcodec/bdecoder.cpp:41
+#: src/bcodec/bdecoder.cpp:36
+#, fuzzy, kde-format
+#| msgid "Decode error"
+msgid "Decode error: stack overflow"
+msgstr "Помилка декодування"
+
+#: src/bcodec/bdecoder.cpp:48
 #, kde-format
 msgid "Illegal token: %1"
 msgstr "Недозволена лексема: %1"
 
-#: src/bcodec/bdecoder.cpp:79 src/bcodec/bdecoder.cpp:86
+#: src/bcodec/bdecoder.cpp:86 src/bcodec/bdecoder.cpp:93
 #, kde-format
 msgid "Decode error"
 msgstr "Помилка декодування"
 
-#: src/bcodec/bdecoder.cpp:93 src/bcodec/bdecoder.cpp:119
-#: src/bcodec/bdecoder.cpp:142 src/bcodec/bdecoder.cpp:179
+#: src/bcodec/bdecoder.cpp:100 src/bcodec/bdecoder.cpp:126
+#: src/bcodec/bdecoder.cpp:149 src/bcodec/bdecoder.cpp:186
 #, kde-format
 msgid "Unexpected end of input"
 msgstr "Несподіваний кінець вводу"
 
-#: src/bcodec/bdecoder.cpp:158 src/bcodec/bdecoder.cpp:198
+#: src/bcodec/bdecoder.cpp:165 src/bcodec/bdecoder.cpp:205
 #, kde-format
 msgid "Cannot convert %1 to an int"
 msgstr "Не вдалося перетворити %1 в int"
 
-#: src/bcodec/bdecoder.cpp:203
+#: src/bcodec/bdecoder.cpp:210
 #, kde-format
 msgid "Torrent is incomplete."
 msgstr "Торент не повний."

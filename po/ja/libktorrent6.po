@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktorrent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-21 01:11+0000\n"
+"POT-Creation-Date: 2026-12-01 00:59+0000\n"
 "PO-Revision-Date: 2009-10-31 23:24+0900\n"
 "Last-Translator: Yukiko Bando <ybando@k6.dion.ne.jp>\n"
 "Language-Team: Japanese <kde-jp@kde.org>\n"
@@ -18,28 +18,34 @@ msgstr ""
 "X-Accelerator-Marker: &\n"
 "X-Text-Markup: kde4\n"
 
-#: src/bcodec/bdecoder.cpp:41
+#: src/bcodec/bdecoder.cpp:36
+#, fuzzy, kde-format
+#| msgid "Decode error"
+msgid "Decode error: stack overflow"
+msgstr "デコードエラー"
+
+#: src/bcodec/bdecoder.cpp:48
 #, kde-format
 msgid "Illegal token: %1"
 msgstr "不正なトークン: %1"
 
-#: src/bcodec/bdecoder.cpp:79 src/bcodec/bdecoder.cpp:86
+#: src/bcodec/bdecoder.cpp:86 src/bcodec/bdecoder.cpp:93
 #, kde-format
 msgid "Decode error"
 msgstr "デコードエラー"
 
-#: src/bcodec/bdecoder.cpp:93 src/bcodec/bdecoder.cpp:119
-#: src/bcodec/bdecoder.cpp:142 src/bcodec/bdecoder.cpp:179
+#: src/bcodec/bdecoder.cpp:100 src/bcodec/bdecoder.cpp:126
+#: src/bcodec/bdecoder.cpp:149 src/bcodec/bdecoder.cpp:186
 #, kde-format
 msgid "Unexpected end of input"
 msgstr "予期しない入力の終端"
 
-#: src/bcodec/bdecoder.cpp:158 src/bcodec/bdecoder.cpp:198
+#: src/bcodec/bdecoder.cpp:165 src/bcodec/bdecoder.cpp:205
 #, kde-format
 msgid "Cannot convert %1 to an int"
 msgstr "%1 を整数に変換できません"
 
-#: src/bcodec/bdecoder.cpp:203
+#: src/bcodec/bdecoder.cpp:210
 #, kde-format
 msgid "Torrent is incomplete."
 msgstr "torrent が不完全です。"
