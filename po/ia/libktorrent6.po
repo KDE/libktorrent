@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-07 00:57+0000\n"
+"POT-Creation-Date: 2026-12-01 03:11+0000\n"
 "PO-Revision-Date: 2023-05-08 12:47+0200\n"
 "Last-Translator: giovanni <g.sora@tiscali.it>\n"
 "Language-Team: Interlingua <kde-i18n-doc@kde.org>\n"
@@ -17,28 +17,34 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Lokalize 21.12.3\n"
 
-#: src/bcodec/bdecoder.cpp:41
+#: src/bcodec/bdecoder.cpp:36
+#, fuzzy, kde-format
+#| msgid "Decode error"
+msgid "Decode error: stack overflow"
+msgstr "Error de Decifrar"
+
+#: src/bcodec/bdecoder.cpp:48
 #, kde-format
 msgid "Illegal token: %1"
 msgstr "Indicio Illegal: %1"
 
-#: src/bcodec/bdecoder.cpp:79 src/bcodec/bdecoder.cpp:86
+#: src/bcodec/bdecoder.cpp:86 src/bcodec/bdecoder.cpp:93
 #, kde-format
 msgid "Decode error"
 msgstr "Error de Decifrar"
 
-#: src/bcodec/bdecoder.cpp:93 src/bcodec/bdecoder.cpp:119
-#: src/bcodec/bdecoder.cpp:142 src/bcodec/bdecoder.cpp:179
+#: src/bcodec/bdecoder.cpp:100 src/bcodec/bdecoder.cpp:126
+#: src/bcodec/bdecoder.cpp:149 src/bcodec/bdecoder.cpp:186
 #, kde-format
 msgid "Unexpected end of input"
 msgstr "Inexpectate fin de entrata"
 
-#: src/bcodec/bdecoder.cpp:158 src/bcodec/bdecoder.cpp:198
+#: src/bcodec/bdecoder.cpp:165 src/bcodec/bdecoder.cpp:205
 #, kde-format
 msgid "Cannot convert %1 to an int"
 msgstr "Non pote converter %1 a un int"
 
-#: src/bcodec/bdecoder.cpp:203
+#: src/bcodec/bdecoder.cpp:210
 #, kde-format
 msgid "Torrent is incomplete."
 msgstr "Torrent es incompl,ete."

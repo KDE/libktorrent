@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: KTorrent 3.1\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-07 00:57+0000\n"
+"POT-Creation-Date: 2026-12-01 03:11+0000\n"
 "PO-Revision-Date: 2013-07-03 19:36+0200\n"
 "Last-Translator: Balázs Úr <urbalazs@gmail.com>\n"
 "Language-Team: Hungarian <kde-l10n-hu@kde.org>\n"
@@ -21,28 +21,34 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Lokalize 1.5\n"
 
-#: src/bcodec/bdecoder.cpp:41
+#: src/bcodec/bdecoder.cpp:36
+#, fuzzy, kde-format
+#| msgid "Decode error"
+msgid "Decode error: stack overflow"
+msgstr "Dekódolási hiba"
+
+#: src/bcodec/bdecoder.cpp:48
 #, kde-format
 msgid "Illegal token: %1"
 msgstr "Nem megengedett token: %1"
 
-#: src/bcodec/bdecoder.cpp:79 src/bcodec/bdecoder.cpp:86
+#: src/bcodec/bdecoder.cpp:86 src/bcodec/bdecoder.cpp:93
 #, kde-format
 msgid "Decode error"
 msgstr "Dekódolási hiba"
 
-#: src/bcodec/bdecoder.cpp:93 src/bcodec/bdecoder.cpp:119
-#: src/bcodec/bdecoder.cpp:142 src/bcodec/bdecoder.cpp:179
+#: src/bcodec/bdecoder.cpp:100 src/bcodec/bdecoder.cpp:126
+#: src/bcodec/bdecoder.cpp:149 src/bcodec/bdecoder.cpp:186
 #, kde-format
 msgid "Unexpected end of input"
 msgstr "Váratlanul ért véget a bemenet"
 
-#: src/bcodec/bdecoder.cpp:158 src/bcodec/bdecoder.cpp:198
+#: src/bcodec/bdecoder.cpp:165 src/bcodec/bdecoder.cpp:205
 #, kde-format
 msgid "Cannot convert %1 to an int"
 msgstr "Nem sikerült egésszé alakítani: %1"
 
-#: src/bcodec/bdecoder.cpp:203
+#: src/bcodec/bdecoder.cpp:210
 #, kde-format
 msgid "Torrent is incomplete."
 msgstr "A torrent nem teljes."
