@@ -6,7 +6,11 @@
 #ifndef BTAUTHENTICATEBASE_H
 #define BTAUTHENTICATEBASE_H
 
+#include <cstddef>
+#include <memory>
+
 #include <QObject>
+#include <QSpan>
 #include <QTimer>
 #include <mse/encryptedpacketsocket.h>
 #include <util/constants.h>
@@ -120,7 +124,7 @@ protected:
     /*!
      * Fill in the handshake in a buffer.
      */
-    void makeHandshake(bt::Uint8 *buf, const SHA1Hash &info_hash, const PeerID &our_peer_id);
+    void makeHandshake(QSpan<std::byte> buf, const SHA1Hash &info_hash, const PeerID &our_peer_id);
 
 protected Q_SLOTS:
     void onTimeout();

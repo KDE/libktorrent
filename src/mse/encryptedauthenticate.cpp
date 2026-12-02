@@ -117,7 +117,7 @@ void EncryptedAuthenticate::handleYB()
     WriteUint16(tmp_buf, 12, 0x0000); // no padC
     WriteUint16(tmp_buf, 14, 68); // length of IA, which will be the bittorrent handshake
     // send IA which is the handshake
-    makeHandshake(reinterpret_cast<Uint8 *>(tmp_buf) + 16, info_hash, our_peer_id);
+    makeHandshake(QSpan{tmp_buf}.sliced(16, 68), info_hash, our_peer_id);
     sock->sendData(our_rc4->encrypt(QByteArrayView{tmp_buf, 84}));
 
     // search for the encrypted VC in the data

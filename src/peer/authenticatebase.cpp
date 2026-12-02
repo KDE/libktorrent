@@ -53,24 +53,29 @@ void AuthenticateBase::sendHandshake(const SHA1Hash &info_hash, const PeerID &ou
         return;
     }
 
-    std::array<Uint8, 68> hs;
-    makeHandshake(hs.data(), info_hash, our_peer_id);
+    std::array<std::byte, 68> hs;
+    makeHandshake(hs, info_hash, our_peer_id);
     sock->sendData(hs);
 }
 
-void AuthenticateBase::makeHandshake(Uint8 *hs, const SHA1Hash &info_hash, const PeerID &our_peer_id)
+void AuthenticateBase::makeHandshake(QSpan<std::byte> hs, const SHA1Hash &info_hash, const PeerID &our_peer_id)
 {
-    const char *pstr = "BitTorrent protocol";
-    hs[0] = 19;
-    memcpy(hs + 1, pstr, 19);
-    memset(hs + 20, 0x00, 8);
+    hs = hs.first(68);
+
+    std::array<std::byte, 8> flags{};
     if (Globals::instance().getDHT().isRunning()) {
-        hs[27] |= 0x01; // DHT support
+        flags[7] |= std::byte{0x01}; // DHT support
     }
-    hs[25] |= 0x10; // extension protocol
-    hs[27] |= 0x04; // fast extensions
-    memcpy(hs + 28, info_hash.getData(), 20);
-    memcpy(hs + 48, our_peer_id.data(), 20);
+    flags[5] |= std::byte{0x10}; // extension protocol
+    flags[7] |= std::byte{0x04}; // fast extensions
+
+    const char *pstr = "BitTorrent protocol";
+
+    WriteUint8(hs, 0, 19);
+    memcpy(hs.data() + 1, pstr, 19);
+    memcpy(hs.data() + 20, flags.data(), flags.size());
+    memcpy(hs.data() + 28, info_hash.getData(), 20);
+    memcpy(hs.data() + 48, our_peer_id.data(), 20);
 }
 
 void AuthenticateBase::onReadyRead()
