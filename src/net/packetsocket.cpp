@@ -90,8 +90,8 @@ Uint32 PacketSocket::write(Uint32 max, bt::TimeStamp now)
         if (ret > 0) {
             written += ret;
             if (curr_packet->getType() == PeerMessageType::PIECE) {
-                up_speed->onData(ret, now);
                 const QMutexLocker locker(&mutex);
+                up_speed->onData(ret, now);
                 pending_upload_data_bytes -= ret;
                 uploaded_data_bytes += ret;
             }
