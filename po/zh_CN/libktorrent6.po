@@ -18,10 +18,9 @@ msgstr ""
 "X-Crowdin-File-ID: 52788\n"
 
 #: src/bcodec/bdecoder.cpp:36
-#, fuzzy, kde-format
-#| msgid "Decode error"
+#, kde-format
 msgid "Decode error: stack overflow"
-msgstr "解码错误"
+msgstr ""
 
 #: src/bcodec/bdecoder.cpp:48
 #, kde-format
