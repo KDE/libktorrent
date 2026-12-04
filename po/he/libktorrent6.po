@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: libktorrent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-01 03:11+0000\n"
-"PO-Revision-Date: 2026-11-24 12:21+0200\n"
+"PO-Revision-Date: 2026-12-03 09:20+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <kde-l10n-he@kde.org>\n"
 "Language: he\n"
@@ -19,10 +19,9 @@ msgstr ""
 "X-Generator: Lokalize 26.08.3\n"
 
 #: src/bcodec/bdecoder.cpp:36
-#, fuzzy, kde-format
-#| msgid "Decode error"
+#, kde-format
 msgid "Decode error: stack overflow"
-msgstr "שגיאת פיענוח"
+msgstr "שגיאת פיענוח: ערימה מוצפת"
 
 #: src/bcodec/bdecoder.cpp:48
 #, kde-format
