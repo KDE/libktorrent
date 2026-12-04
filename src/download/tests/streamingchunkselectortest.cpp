@@ -1,3 +1,4 @@
+#include <array>
 #include <ctime>
 
 #include <QEventLoop>
@@ -159,7 +160,7 @@ private Q_SLOTS:
 
         // Check that critical chunks are spread over multiple peers
         csel->setSequentialRange(20, 60);
-        DummyDownloader dd[32];
+        std::array<DummyDownloader, 32> dd;
         for (Uint32 i = 0; i < 32; i++) {
             downer->addPieceDownloader(&dd[i]);
         }

@@ -4,13 +4,15 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
+#include <array>
+#include <cstring>
+#include <iostream>
+
 #include <QObject>
 #include <QRandomGenerator>
 #include <QTest>
 
-#include <cstring>
 #include <dht/key.h>
-#include <iostream>
 #include <mse/rc4encryptor.h>
 #include <util/error.h>
 #include <util/functions.h>
@@ -21,11 +23,11 @@ class RC4EncryptorTest : public QObject
 public:
     bt::SHA1Hash randomKey()
     {
-        bt::Uint32 hash[5];
-        for (int i = 0; i < 5; i++) {
+        std::array<bt::Uint32, 5> hash;
+        for (size_t i = 0; i < hash.size(); i++) {
             hash[i] = QRandomGenerator::global()->generate();
         }
-        return bt::SHA1Hash(reinterpret_cast<bt::Uint8 *>(hash));
+        return bt::SHA1Hash(as_bytes(QSpan{hash}));
     }
 
 private Q_SLOTS:
@@ -46,18 +48,16 @@ private Q_SLOTS:
             mse::RC4Encryptor a(dkey, ekey);
             mse::RC4Encryptor b(ekey, dkey);
 
-            bt::Uint8 tmp[1024];
             for (int i = 0; i < 1000; i++) {
-                memset(tmp, 0, 1024);
-                bt::Uint32 data[256];
-                for (int j = 0; j < 256; j++) {
+                std::array<bt::Uint32, 256> data{};
+                for (size_t j = 0; j < data.size(); j++) {
                     data[j] = QRandomGenerator::global()->generate();
                 }
 
-                memcpy(tmp, data, 1024);
+                const auto original_data = data;
                 a.encryptReplace(as_writable_bytes(QSpan{data}));
                 b.decrypt(as_writable_bytes(QSpan{data}));
-                QCOMPARE(memcmp(tmp, data, 1024), 0);
+                QCOMPARE(data, original_data);
             }
         } catch (bt::Error &err) {
             std::cout << "bt::Error caught: " << err.toString().toStdString() << std::endl;

@@ -4,10 +4,12 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
+#include <array>
+#include <ctime>
+
 #include <QObject>
 #include <QTest>
 
-#include <ctime>
 #include <interfaces/peerinterface.h>
 #include <peer/chunkcounter.h>
 #include <peer/superseeder.h>
@@ -219,7 +221,7 @@ private Q_SLOTS:
     }
 #endif
 private:
-    DummyPeer peer[4];
+    std::array<DummyPeer, 4> peer;
     bool allow_called;
 };
 

@@ -6,6 +6,8 @@
 
 #include "dummytorrentcreator.h"
 
+#include <array>
+
 #include <QFile>
 #include <QRandomGenerator>
 
@@ -94,8 +96,8 @@ bool DummyTorrentCreator::createRandomFile(const QString &path, bt::Uint64 size)
 
     bt::Uint64 written = 0;
     while (written < size) {
-        char tmp[4096];
-        for (int i = 0; i < 4096; i++) {
+        std::array<char, 4096> tmp;
+        for (size_t i = 0; i < tmp.size(); i++) {
             tmp[i] = QRandomGenerator::global()->bounded(0xFF);
         }
 
@@ -103,7 +105,7 @@ bool DummyTorrentCreator::createRandomFile(const QString &path, bt::Uint64 size)
         if (to_write + written > size) {
             to_write = size - written;
         }
-        written += file.write(tmp, to_write);
+        written += file.write(tmp.data(), to_write);
     }
 
     return true;

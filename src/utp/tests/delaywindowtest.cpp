@@ -4,6 +4,7 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
+#include <QList>
 #include <QObject>
 #include <QRandomGenerator>
 #include <QTest>
@@ -59,14 +60,12 @@ private Q_SLOTS:
     {
         const int SAMPLE_COUNT = 2400000;
 
-        const std::unique_ptr<bt::Uint32[]> delay_samples(new bt::Uint32[SAMPLE_COUNT]);
+        QList<bt::Uint32> delay_samples(SAMPLE_COUNT);
         for (int i = 0; i < SAMPLE_COUNT; i++) {
             delay_samples[i] = QRandomGenerator::global()->bounded(1000000);
         }
 
-        const std::unique_ptr<bt::Uint32[]> returned_delay_new(new bt::Uint32[SAMPLE_COUNT]);
-        const std::unique_ptr<bt::Uint32[]> returned_delay_old(new bt::Uint32[SAMPLE_COUNT]);
-        const std::unique_ptr<bt::Uint32[]> returned_delay_circular(new bt::Uint32[SAMPLE_COUNT]);
+        QList<bt::Uint32> returned_delay_new(SAMPLE_COUNT);
 
         {
             DelayWindow wnd;

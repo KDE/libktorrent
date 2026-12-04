@@ -86,15 +86,15 @@ private:
     {
         bt::Out(SYS_UTP | LOG_DEBUG) << "testSend" << bt::endl;
         outgoing->setBlocking(true);
-        char test[] = "TEST";
+        constexpr auto test = "TEST"_L1;
 
         int ret = outgoing->send(test);
-        QCOMPARE(ret, (int)strlen(test));
+        QCOMPARE(ret, test.size());
 
-        std::byte tmp[20]{};
+        std::array<std::byte, 20> tmp{};
         ret = incoming->recv(tmp);
-        QCOMPARE(ret, 4);
-        QCOMPARE(memcmp(tmp, test, ret), 0);
+        QCOMPARE(ret, test.size());
+        QCOMPARE(QByteArrayView{tmp}.first(test.size()), test);
     }
 
     void testSend2()
@@ -112,43 +112,41 @@ private:
     void testSend3()
     {
         bt::Out(SYS_UTP | LOG_DEBUG) << "testSend3" << bt::endl;
-        char test[] = "TEST";
+        constexpr auto test = "TEST"_L1;
 
         outgoing->send(test);
         incoming->send(test);
 
-        std::byte tmp[20];
-        memset(tmp, 0, 20);
+        std::array<std::byte, 20> tmp{};
         int ret = incoming->recv(tmp);
-        QCOMPARE(ret, 4);
-        QCOMPARE(memcmp(tmp, test, ret), 0);
+        QCOMPARE(ret, test.size());
+        QCOMPARE(QByteArrayView{tmp}.first(test.size()), test);
 
-        memset(tmp, 0, 20);
+        tmp.fill(std::byte{0});
         ret = outgoing->recv(tmp);
-        QCOMPARE(ret, 4);
-        QCOMPARE(memcmp(tmp, test, ret), 0);
+        QCOMPARE(ret, test.size());
+        QCOMPARE(QByteArrayView{tmp}.first(test.size()), test);
     }
 
     void testSend4()
     {
         bt::Out(SYS_UTP | LOG_DEBUG) << "testSend4" << bt::endl;
-        char test[] = "TEST";
+        constexpr auto test = "TEST"_L1;
 
         outgoing->send(test);
         outgoing->send(test);
 
-        std::byte tmp[20];
-        memset(tmp, 0, 20);
+        std::array<std::byte, 20> tmp{};
         int ret = incoming->recv(tmp);
         QVERIFY(ret == 4 || ret == 8);
-        QCOMPARE(memcmp(tmp, test, 4), 0);
-        if (ret != 8) {
-            memset(tmp, 0, 20);
+        QCOMPARE(QByteArrayView{tmp}.first(test.size()), test);
+        if (ret != (2 * test.size())) {
+            tmp.fill(std::byte{0});
             ret = incoming->recv(tmp);
-            QCOMPARE(ret, 4);
-            QCOMPARE(memcmp(tmp, test, ret), 0);
+            QCOMPARE(ret, test.size());
+            QCOMPARE(QByteArrayView{tmp}.first(test.size()), test);
         } else {
-            QCOMPARE(memcmp(tmp + 4, test, 4), 0);
+            QCOMPARE(QByteArrayView{tmp}.sliced(test.size(), test.size()), test);
         }
     }
 

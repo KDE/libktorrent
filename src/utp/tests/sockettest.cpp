@@ -4,6 +4,7 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
+#include <array>
 #include <cstddef>
 
 #include <QObject>
@@ -75,19 +76,18 @@ private:
     {
         outgoing->setBlocking(true);
         incoming->setBlocking(true);
-        char test[] = "TEST";
+        constexpr auto test = "TEST"_L1;
 
         UTPSocket *a = incoming;
         UTPSocket *b = outgoing;
         for (int i = 0; i < 10; i++) {
             int ret = a->send(test);
-            QCOMPARE(ret, (int)strlen(test));
+            QCOMPARE(ret, test.size());
 
-            std::byte tmp[20];
-            memset(tmp, 0, 20);
+            std::array<std::byte, 20> tmp{};
             ret = b->recv(tmp);
-            QCOMPARE(ret, 4);
-            QCOMPARE(memcmp(tmp, test, ret), 0);
+            QCOMPARE(ret, test.size());
+            QCOMPARE(QByteArrayView{tmp}.first(test.size()), test);
             std::swap(a, b);
         }
     }
@@ -96,7 +96,7 @@ private:
     {
         outgoing->setBlocking(true);
         incoming->close();
-        std::byte tmp[20];
+        std::array<std::byte, 20> tmp{};
         const int ret = outgoing->recv(tmp);
         QCOMPARE(ret, 0);
     }

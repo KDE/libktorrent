@@ -137,15 +137,15 @@ private Q_SLOTS:
 
         net::Socket reader(fd, reader_ip_version);
 
-        constexpr std::array<bt::Uint8, 20> data = {0xFF};
+        constexpr std::array<std::byte, 20> data = {std::byte{0xFF}};
         QCOMPARE(writer.send(data), data.size());
         reader.prepare(&poll, net::Poll::Mode::INPUT);
 
         QCOMPARE_GT(poll.poll(1000), 0);
 
-        std::byte tmp[20];
-        QCOMPARE(reader.recv(tmp), 20);
-        QCOMPARE(memcmp(tmp, data.data(), 20), 0);
+        std::array<std::byte, data.size()> tmp{};
+        QCOMPARE(reader.recv(tmp), tmp.size());
+        QCOMPARE(tmp, data);
     }
 
 private:

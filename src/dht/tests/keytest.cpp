@@ -4,10 +4,12 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
+#include <algorithm>
+#include <array>
+
 #include <QString>
 #include <QTest>
 
-#include <algorithm>
 #include <dht/key.h>
 #include <util/error.h>
 #include <util/log.h>
@@ -30,8 +32,7 @@ static bt::Uint8 HexCharToUint8(char c)
 
 static dht::Key KeyFromHexString(const QString &str)
 {
-    bt::Uint8 result[20];
-    std::fill(result, result + 20, 0);
+    std::array<bt::Uint8, 20> result{};
 
     QString s = str.toLower();
     if (s.size() % 2 != 0) {

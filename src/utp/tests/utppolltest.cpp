@@ -4,6 +4,9 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
+#include <array>
+#include <cstddef>
+
 #include <QObject>
 #include <QTest>
 #include <QTimer>
@@ -116,7 +119,7 @@ private:
     void testPollInput()
     {
         Out(SYS_UTP | LOG_DEBUG) << "testPollInput " << endl;
-        char test[] = "test\n";
+        constexpr auto test = "test\n"_L1;
 
         bt::BitSet bs(NUM_SOCKETS);
         poller.reset();
@@ -134,7 +137,7 @@ private:
                 }
 
                 const int ret = outgoing[i]->send(test);
-                QCOMPARE(ret, (int)strlen(test));
+                QCOMPARE(ret, test.size());
                 bs.set(i, true);
             }
         }
@@ -153,9 +156,9 @@ private:
             QCOMPARE_GT(poller.poll(1000), 0);
             for (int i = 0; i < NUM_SOCKETS; i++) {
                 if (!bs.get(i) && incoming[i]->ready(&poller, net::Poll::Mode::INPUT)) {
-                    std::byte tmp[20];
-                    QCOMPARE(incoming[i]->recv(tmp), (int)strlen(test));
-                    QCOMPARE(memcmp(tmp, test, strlen(test)), 0);
+                    std::array<std::byte, 20> tmp;
+                    QCOMPARE(incoming[i]->recv(tmp), test.size());
+                    QCOMPARE(QByteArrayView{tmp}.first(test.size()), test);
                     bs.set(i, true);
                 }
             }
@@ -195,8 +198,8 @@ private:
 
 private:
     int port;
-    utp::UTPSocket *outgoing[NUM_SOCKETS];
-    utp::UTPSocket *incoming[NUM_SOCKETS];
+    std::array<utp::UTPSocket *, NUM_SOCKETS> outgoing;
+    std::array<utp::UTPSocket *, NUM_SOCKETS> incoming;
     int num_accepted;
     Poll poller;
 };

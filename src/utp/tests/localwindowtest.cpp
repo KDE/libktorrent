@@ -4,6 +4,9 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
+#include <array>
+#include <cstddef>
+
 #include <QObject>
 #include <QTest>
 
@@ -53,8 +56,7 @@ private Q_SLOTS:
     {
         Out(SYS_UTP | LOG_DEBUG) << "testLocalWindow" << endl;
         bt::BufferPool pool;
-        std::byte wdata[1000];
-        memset(wdata, 0, 1000);
+        std::array<std::byte, 1000> wdata{};
 
         utp::Header hdr;
         utp::LocalWindow wnd(1000);
@@ -82,7 +84,7 @@ private Q_SLOTS:
     {
         Out(SYS_UTP | LOG_DEBUG) << "testPacketLoss" << endl;
         bt::BufferPool pool;
-        std::byte wdata[1000];
+        std::array<std::byte, 1000> wdata{};
 
         utp::Header hdr;
         utp::LocalWindow wnd(1000);
@@ -118,8 +120,6 @@ private Q_SLOTS:
     void testPacketLoss2()
     {
         Out(SYS_UTP | LOG_DEBUG) << "testPacketLoss2" << endl;
-        bt::Uint8 wdata[1000];
-        memset(wdata, 0, 1000);
 
         bt::BufferPool pool;
 
@@ -165,8 +165,6 @@ private Q_SLOTS:
     {
         Out(SYS_UTP | LOG_DEBUG) << "testToMuchData" << endl;
         bt::BufferPool pool;
-        bt::Uint8 wdata[1000];
-        memset(wdata, 0, 1000);
 
         utp::Header hdr;
         utp::LocalWindow wnd(500);
@@ -189,8 +187,6 @@ private Q_SLOTS:
     {
         Out(SYS_UTP | LOG_DEBUG) << "testSelectiveAck" << endl;
         bt::BufferPool pool;
-        bt::Uint8 wdata[1000];
-        memset(wdata, 0, 1000);
 
         utp::Header hdr;
         utp::LocalWindow wnd(1000);
@@ -210,11 +206,11 @@ private Q_SLOTS:
 
         // Check SelectiveAck generation
         QCOMPARE(wnd.selectiveAckBits(), 3);
-        bt::Uint8 sack_data[6];
+        std::array<bt::Uint8, 6> sack_data{0xFF};
         SelectiveAck sack;
         sack.length = 4;
         sack.extension = 0;
-        sack.bitmask = sack_data + 2;
+        sack.bitmask = sack_data.data() + 2;
         wnd.fillSelectiveAck(&sack);
         QCOMPARE(sack_data[2], 0x4);
         QCOMPARE(sack_data[3], 0x0);
@@ -269,8 +265,7 @@ private Q_SLOTS:
     {
         Out(SYS_UTP | LOG_DEBUG) << "testSeqNrWrapAround" << endl;
         bt::BufferPool pool;
-        std::byte wdata[1000];
-        memset(wdata, 0, 1000);
+        std::array<std::byte, 1000> wdata{};
 
         utp::Header hdr;
         utp::LocalWindow wnd(1000);
@@ -298,8 +293,6 @@ private Q_SLOTS:
     {
         Out(SYS_UTP | LOG_DEBUG) << "testSeqNrWrapAroundSelectiveAck" << endl;
         bt::BufferPool pool;
-        bt::Uint8 wdata[1000];
-        memset(wdata, 0, 1000);
 
         utp::Header hdr;
         utp::LocalWindow wnd(1000);
@@ -319,11 +312,11 @@ private Q_SLOTS:
 
         // Check SelectiveAck generation
         QCOMPARE(wnd.selectiveAckBits(), 3);
-        bt::Uint8 sack_data[6];
+        std::array<bt::Uint8, 6> sack_data{0xFF};
         SelectiveAck sack;
         sack.length = 4;
         sack.extension = 0;
-        sack.bitmask = sack_data + 2;
+        sack.bitmask = sack_data.data() + 2;
         wnd.fillSelectiveAck(&sack);
         QCOMPARE(sack_data[2], 0x4);
         QCOMPARE(sack_data[3], 0x0);

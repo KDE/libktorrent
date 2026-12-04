@@ -4,6 +4,7 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
+#include <array>
 #include <cstddef>
 #include <ctime>
 
@@ -49,11 +50,11 @@ private Q_SLOTS:
         QCOMPARE(wnd.write(data), 13);
         QCOMPARE(wnd.write(data2), 6);
 
-        std::byte ret[19];
+        std::array<std::byte, 19> ret{};
         QCOMPARE(wnd.read(ret), 19);
         QCOMPARE(wnd.size(), 0);
-        QCOMPARE(memcmp(ret, data.data(), 13), 0);
-        QCOMPARE(memcmp(ret + 13, data2.data(), 6), 0);
+        QCOMPARE(QByteArrayView{ret}.first(data.size()), data);
+        QCOMPARE(QByteArrayView{ret}.sliced(data.size(), data2.size()), data2);
 
         QCOMPARE(wnd.write(data), 13);
         QCOMPARE(wnd.size(), 13);
@@ -63,8 +64,8 @@ private Q_SLOTS:
 
         QCOMPARE(wnd.read(ret), 19);
         QCOMPARE(wnd.size(), 0);
-        QCOMPARE(memcmp(ret, data.data(), 13), 0);
-        QCOMPARE(memcmp(ret + 13, data2.data(), 6), 0);
+        QCOMPARE(QByteArrayView{ret}.first(data.size()), data);
+        QCOMPARE(QByteArrayView{ret}.sliced(data.size(), data2.size()), data2);
     }
 
     void testIntensively()
@@ -80,8 +81,7 @@ private Q_SLOTS:
 
             QCOMPARE(cbuf.write(QByteArrayView{data}.first(r)), expected);
 
-            std::byte ret[20];
-            memset(ret, 0, 20);
+            std::array<std::byte, 20> ret{};
             r = 1 + QRandomGenerator::global()->bounded(20);
             expected = qMin(r, cbuf.size());
             QCOMPARE(cbuf.read(QSpan{ret}.first(expected)), expected);

@@ -4,6 +4,7 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
+#include <array>
 #include <cstddef>
 
 #include <QObject>
@@ -73,14 +74,14 @@ private:
             return;
         }
 
-        char test[] = "This is the fin test";
+        constexpr auto test = "This is the fin test"_L1;
         outgoing->send(test);
         incoming->setBlocking(true);
         if (incoming->waitForData()) {
-            std::byte tmp[100]{};
+            std::array<std::byte, 100> tmp{};
             int ret = incoming->recv(tmp);
-            QCOMPARE(ret, (int)strlen(test));
-            QCOMPARE(memcmp(tmp, test, strlen(test)), 0);
+            QCOMPARE(ret, test.size());
+            QCOMPARE(QByteArrayView{tmp}.first(test.size()), test);
 
             outgoing->close();
             if (incoming->connectionState() != ConnectionState::CLOSED) {

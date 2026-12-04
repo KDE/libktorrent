@@ -4,6 +4,8 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
+#include <array>
+
 #include <QObject>
 #include <QSet>
 #include <QTest>
@@ -149,12 +151,11 @@ private Q_SLOTS:
         QCOMPARE(wnd.numUnackedPackets(), 3);
 
         // Selectively ack 3
-        bt::Uint8 sack_data[6];
-        memset(sack_data, 0, 6);
+        std::array<bt::Uint8, 6> sack_data{};
         SelectiveAck sack;
         sack.length = 4;
         sack.extension = 0;
-        sack.bitmask = sack_data + 2;
+        sack.bitmask = sack_data.data() + 2;
         Ack(&sack, 3);
 
         Header hdr;
@@ -188,12 +189,11 @@ private Q_SLOTS:
         }
 
         // Selectively ack the last 3 packets
-        bt::Uint8 sack_data[6];
-        memset(sack_data, 0, 6);
+        std::array<bt::Uint8, 6> sack_data{};
         SelectiveAck sack;
         sack.length = 4;
         sack.extension = 0;
-        sack.bitmask = sack_data + 2;
+        sack.bitmask = sack_data.data() + 2;
         Ack(&sack, 2);
         Ack(&sack, 3);
         Ack(&sack, 4);
@@ -220,12 +220,11 @@ private Q_SLOTS:
         }
 
         // Selectively ack the last 3 packets
-        bt::Uint8 sack_data[6];
-        memset(sack_data, 0, 6);
+        std::array<bt::Uint8, 6> sack_data{};
         SelectiveAck sack;
         sack.length = 4;
         sack.extension = 0;
-        sack.bitmask = sack_data + 2;
+        sack.bitmask = sack_data.data() + 2;
         Ack(&sack, 2);
         Ack(&sack, 3);
         Ack(&sack, 4);
@@ -252,12 +251,11 @@ private Q_SLOTS:
         }
 
         // Selectively ack the last 3 packets
-        bt::Uint8 sack_data[6];
-        memset(sack_data, 0, 6);
+        std::array<bt::Uint8, 6> sack_data{};
         SelectiveAck sack;
         sack.length = 4;
         sack.extension = 0;
-        sack.bitmask = sack_data + 2;
+        sack.bitmask = sack_data.data() + 2;
         Ack(&sack, 8);
         Ack(&sack, 9);
         Ack(&sack, 10);
@@ -286,12 +284,11 @@ private Q_SLOTS:
         }
 
         // Selectively ack 3 random packets
-        bt::Uint8 sack_data[6];
-        memset(sack_data, 0, 6);
+        std::array<bt::Uint8, 6> sack_data{};
         SelectiveAck sack;
         sack.length = 4;
         sack.extension = 0;
-        sack.bitmask = sack_data + 2;
+        sack.bitmask = sack_data.data() + 2;
         Ack(&sack, 3);
         Ack(&sack, 6);
         Ack(&sack, 10);
@@ -323,12 +320,11 @@ private Q_SLOTS:
         }
 
         // Selectively ack 3 random packets
-        bt::Uint8 sack_data[6];
-        memset(sack_data, 0, 6);
+        std::array<bt::Uint8, 6> sack_data{};
         SelectiveAck sack;
         sack.length = 4;
         sack.extension = 0;
-        sack.bitmask = sack_data + 2;
+        sack.bitmask = sack_data.data() + 2;
         Ack(&sack, 3);
         Ack(&sack, 6);
         Ack(&sack, 10);
