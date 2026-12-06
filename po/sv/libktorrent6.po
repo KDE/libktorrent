@@ -1,14 +1,14 @@
 # Copyright (C) YEAR This_file_is_part_of_KDE
 # This file is distributed under the same license as the PACKAGE package.
 #
-# Stefan Asserhäll <stefan.asserhall@gmail.com>, 2010.
+# SPDX-FileCopyrightText: 2010, 2026 Stefan Asserhäll <stefan.asserhall@gmail.com>
 # Stefan Asserhall <stefan.asserhall@gmail.com>, 2010, 2011, 2012, 2013.
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-01 03:11+0000\n"
-"PO-Revision-Date: 2013-04-03 15:56+0200\n"
+"PO-Revision-Date: 2026-12-05 07:54+0100\n"
 "Last-Translator: Stefan Asserhäll <stefan.asserhall@gmail.com>\n"
 "Language-Team: Swedish <kde-i18n-doc@kde.org>\n"
 "Language: sv\n"
@@ -16,13 +16,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 1.4\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: src/bcodec/bdecoder.cpp:36
-#, fuzzy, kde-format
-#| msgid "Decode error"
+#, kde-format
 msgid "Decode error: stack overflow"
-msgstr "Avkodningsfel"
+msgstr "Avkodningsfel: stack överfylld"
 
 #: src/bcodec/bdecoder.cpp:48
 #, kde-format
