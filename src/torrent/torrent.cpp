@@ -153,7 +153,11 @@ void Torrent::loadInfo(BDictNode *dict)
     }
 
     loadHash(dict);
-    unencoded_name = dict->getByteArray("name");
+    auto name_node = dict->getValue("name.utf-8");
+    if (!name_node) {
+        name_node = dict->getValue("name");
+    }
+    unencoded_name = name_node->data().toByteArray();
     name_suggestion = QString::fromUtf8(unencoded_name);
     name_suggestion = SanityzeName(name_suggestion);
     const BValueNode *n = dict->getValue("private");
@@ -190,7 +194,10 @@ void Torrent::loadFiles(BListNode *node)
             throw Error(i18n("Corrupted torrent."));
         }
 
-        BListNode *ln = d->getList("path");
+        BListNode *ln = d->getList("path.utf-8");
+        if (!ln) {
+            ln = d->getList("path");
+        }
         if (!ln) {
             throw Error(i18n("Corrupted torrent."));
         }
