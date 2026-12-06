@@ -157,6 +157,9 @@ void Torrent::loadInfo(BDictNode *dict)
     if (!name_node) {
         name_node = dict->getValue("name");
     }
+    if (!name_node) {
+        throw Error(i18n("Corrupted torrent."));
+    }
     unencoded_name = name_node->data().toByteArray();
     name_suggestion = QString::fromUtf8(unencoded_name);
     name_suggestion = SanityzeName(name_suggestion);
