@@ -87,27 +87,19 @@ public:
     static void clearPool();
 
     /*!
-     * Get the data pointer.
+     * Returns a view over the whole packet.
      */
-    [[nodiscard]] const std::byte *data() const
+    [[nodiscard]] QByteArrayView packet() const
     {
-        return m_packet.data();
+        return m_packet;
     }
 
     /*!
-     * Get the buffer size.
+     * Returns a view over the payload.
      */
-    [[nodiscard]] bt::Uint32 bufferSize() const
+    [[nodiscard]] QByteArrayView payload() const
     {
-        return m_packet.size();
-    }
-
-    /*!
-     * Get the size of the payload.
-     */
-    [[nodiscard]] bt::Uint32 payloadSize() const
-    {
-        return m_payload_size;
+        return m_packet.isEmpty() ? m_packet : m_packet.last(m_payload_size);
     }
 
     /*!

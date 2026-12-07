@@ -62,13 +62,13 @@ double RemoteWindow::packetReceived(const utp::Header *hdr, const SelectiveAck *
     while (i != unacked_packets.end()) {
         if (SeqNrCmpSE(i->seq_nr, hdr->ack_nr)) {
             // everything up until the ack_nr in the header is acked
-            conn->updateRTT(hdr, now - i->send_time, i->packet.payloadSize());
-            cur_window -= i->packet.payloadSize();
+            conn->updateRTT(hdr, now - i->send_time, i->packet.payload().size());
+            cur_window -= i->packet.payload().size();
             i = unacked_packets.erase(i);
         } else if (sack) {
             if (Acked(sack, i->seq_nr - hdr->ack_nr)) {
-                conn->updateRTT(hdr, now - i->send_time, i->packet.payloadSize());
-                cur_window -= i->packet.payloadSize();
+                conn->updateRTT(hdr, now - i->send_time, i->packet.payload().size());
+                cur_window -= i->packet.payload().size();
                 i = unacked_packets.erase(i);
             } else {
                 ++i;
@@ -90,8 +90,8 @@ double RemoteWindow::packetReceived(const utp::Header *hdr, const SelectiveAck *
 
 void RemoteWindow::addPacket(const PacketBuffer &packet, bt::Uint16 seq_nr, bt::TimeStamp send_time)
 {
-    cur_window += packet.payloadSize();
-    wnd_size -= packet.payloadSize();
+    cur_window += packet.payload().size();
+    wnd_size -= packet.payload().size();
     unacked_packets.append(UnackedPacket(packet, seq_nr, send_time));
 }
 

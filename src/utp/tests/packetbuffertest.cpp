@@ -39,9 +39,9 @@ private Q_SLOTS:
 
         utp::PacketBuffer pbuf;
         QCOMPARE(pbuf.fillData(cbuf, 200), 200);
-        QCOMPARE(pbuf.payloadSize(), 200);
-        QCOMPARE(pbuf.bufferSize(), 200);
-        QCOMPARE(memcmp(pbuf.data(), tmp.data(), 200), 0);
+        QCOMPARE(pbuf.payload(), tmp);
+        QCOMPARE(pbuf.packet(), tmp);
+        QVERIFY(pbuf.extensionData().isEmpty());
 
         utp::Header hdr;
         memset(&hdr, 0, sizeof(utp::Header));
@@ -55,23 +55,23 @@ private Q_SLOTS:
         hdr.wnd_size = 6000;
 
         pbuf.setHeader(hdr, 0);
-        QCOMPARE(pbuf.bufferSize(), 200 + utp::Header::size());
-        QCOMPARE(memcmp(pbuf.data() + utp::Header::size(), tmp.data(), 200), 0);
-        QCOMPARE(pbuf.payloadSize(), 200);
+        QCOMPARE(pbuf.packet().size(), utp::Header::size() + tmp.size());
+        QCOMPARE(pbuf.payload(), tmp);
+        QVERIFY(pbuf.extensionData().isEmpty());
 
         utp::Header hdr2;
         memset(&hdr2, 0, sizeof(utp::Header));
-        hdr2.read(QByteArrayView{pbuf.data(), pbuf.bufferSize()});
+        hdr2.read(pbuf.packet());
         QCOMPARE(memcmp(&hdr, &hdr2, sizeof(utp::Header)), 0);
 
         pbuf.setHeader(hdr, 4);
-        QCOMPARE(pbuf.bufferSize(), 200 + utp::Header::size() + 4);
-        QCOMPARE(memcmp(pbuf.data() + utp::Header::size() + 4, tmp.data(), 200), 0);
-        QCOMPARE(pbuf.payloadSize(), 200);
+        QCOMPARE(pbuf.packet().size(), utp::Header::size() + 4 + tmp.size());
+        QCOMPARE(pbuf.payload(), tmp);
+        QCOMPARE(pbuf.extensionData().size(), 4);
 
         utp::Header hdr3;
         memset(&hdr3, 0, sizeof(utp::Header));
-        hdr3.read(QByteArrayView{pbuf.data(), pbuf.bufferSize()});
+        hdr3.read(pbuf.packet());
         QCOMPARE(memcmp(&hdr, &hdr3, sizeof(utp::Header)), 0);
     }
 
@@ -81,9 +81,7 @@ private Q_SLOTS:
 
         utp::PacketBuffer pbuf;
         pbuf.fillData(tmp);
-        QCOMPARE(pbuf.bufferSize(), tmp.size());
-        QCOMPARE(pbuf.payloadSize(), tmp.size());
-        QCOMPARE(memcmp(pbuf.data(), tmp.data(), tmp.size()), 0);
+        QCOMPARE(pbuf.packet(), tmp);
     }
 };
 
