@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: extragear-network-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-01 03:11+0000\n"
-"PO-Revision-Date: 2026-12-01 16:58+0300\n"
+"PO-Revision-Date: 2026-12-07 17:41+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -97,7 +97,7 @@ msgstr "%1 açılamıyor: %2"
 #: src/diskio/cachefile.cpp:352 src/diskio/cachefile.cpp:416
 #, kde-format
 msgid "Cannot open %1 for writing: readonly filesystem"
-msgstr "%1 yazmak için açılamadı: Saltokunur dosya sistemi"
+msgstr "%1 yazmak için açılamadı: Salt okunur dosya sistemi"
 
 #: src/diskio/cachefile.cpp:119 src/diskio/cachefile.cpp:358
 #, kde-format
@@ -193,7 +193,7 @@ msgstr "%1 açılamıyor: %2"
 #: src/diskio/piecedata.cpp:57 src/diskio/piecedata.cpp:96
 #, kde-format
 msgid "Unable to write to a piece mapped read only"
-msgstr "Saltokunur parça eşlemesine yazılamadı"
+msgstr "Salt okunur parça eşlemesine yazılamadı"
 
 #: src/download/chunkdownload.cpp:350
 #, kde-format
