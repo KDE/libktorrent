@@ -232,9 +232,14 @@ void Peer::handleRequest(QByteArrayView packet)
 
     const Request r(ReadUint32(packet, 1), ReadUint32(packet, 5), ReadUint32(packet, 9), downloader);
 
-    if (stats.has_upload_slot) {
+    // 16 kiB is the suggested max length in BEP 0003 and 0052.
+    constexpr Uint32 max_request_length = 1 << 14;
+    if (stats.has_upload_slot && r.getLength() > max_request_length) {
         uploader->addRequest(r);
-    } else if (stats.fast_extensions) {
+        return;
+    }
+
+    if (stats.fast_extensions) {
         sendReject(r);
     }
 }
