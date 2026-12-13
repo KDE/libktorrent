@@ -28,10 +28,9 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
 #: src/bcodec/bdecoder.cpp:36
-#, fuzzy, kde-format
-#| msgid "Decode error"
+#, kde-format
 msgid "Decode error: stack overflow"
-msgstr "Chyba v dekódování"
+msgstr "Chyba dekódovania: pretečenie zásobníka"
 
 #: src/bcodec/bdecoder.cpp:48
 #, kde-format
