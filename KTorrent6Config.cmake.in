@@ -11,6 +11,12 @@ find_dependency(KF6KIO "@KF_MIN_VERSION@")
 find_dependency(Qt6Core "@QT_MIN_VERSION@")
 find_dependency(Qt6Network "@QT_MIN_VERSION@")
 
+if (NOT @BUILD_SHARED_LIBS@)
+    find_dependency(KF6I18n "@KF_MIN_VERSION@")
+    find_dependency(KF6Solid "@KF_MIN_VERSION@")
+    find_dependency(Qt6Xml "@QT_MIN_VERSION@")
+endif()
+
 find_dependency(Boost "@Boost_MIN_VERSION@")
 find_dependency(LibGMP "@LibGMP_MIN_VERSION@")
 if ("@USE_OPENSSL@")
