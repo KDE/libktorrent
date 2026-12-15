@@ -10,13 +10,14 @@
 # Viesturs Zariņš <viesturs.zarins@mii.lu.lv>, 2009.
 # Einars Sprugis <einars8@gmail.com>, 2010.
 # SPDX-FileCopyrightText: 2024 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: ktorrent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-13 01:13+0000\n"
-"PO-Revision-Date: 2024-04-03 17:19+0300\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-13 10:31+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -28,10 +29,9 @@ msgstr ""
 "X-Generator: Lokalize 23.08.5\n"
 
 #: src/bcodec/bdecoder.cpp:36
-#, fuzzy, kde-format
-#| msgid "Decode error"
+#, kde-format
 msgid "Decode error: stack overflow"
-msgstr "Atkodēšanas kļūda"
+msgstr "Atkodēšanas kļūda: steka pārpilde"
 
 #: src/bcodec/bdecoder.cpp:48
 #, kde-format
@@ -62,7 +62,7 @@ msgstr "Torents ir nepilnīgs."
 #: src/datachecker/datacheckerjob.cpp:74
 #, kde-format
 msgid "Waiting for other data checks to finish"
-msgstr "Gaida citas datu pārbaudes, lai pabeigtu"
+msgstr "Gaida, kad beigsies citas datu pārbaudes"
 
 #: src/datachecker/datacheckerjob.cpp:81 src/torrent/torrentstats.cpp:96
 #, kde-format
@@ -151,7 +151,7 @@ msgstr "Neizdevās atvērt indeksa datni „%1“: %2"
 #: src/diskio/dndfile.cpp:76
 #, kde-format
 msgid "Cannot create file %1: %2"
-msgstr "Neizdevās izveidot datni %1: %2"
+msgstr "Neizdevās izveidot datni „%1“: %2"
 
 #: src/diskio/dndfile.cpp:121
 #, kde-format
@@ -207,7 +207,7 @@ msgstr[2] "%1 dalībnieku"
 #: src/download/downloader.cpp:734
 #, kde-format
 msgid "Disabled because webseed does not match torrent"
-msgstr "Izslēgts, jo tīmekļa došana neatbilst torentam"
+msgstr "Izslēgts, jo tīmekļa devējs neatbilst torentam"
 
 #: src/download/httpconnection.cpp:29 src/download/webseed.cpp:39
 #: src/download/webseed.cpp:84
@@ -248,7 +248,7 @@ msgstr "Savienojies"
 #: src/download/httpconnection.cpp:162
 #, kde-format
 msgid "Error: Failed to connect to webseed"
-msgstr "Kļūda: neizdevās savienoties tīmekļa došanai"
+msgstr "Kļūda: neizdevās savienoties ar tīmekļa devēju"
 
 #: src/download/httpconnection.cpp:186
 #, kde-format
@@ -258,12 +258,12 @@ msgstr "Savienojas"
 #: src/download/httpconnection.cpp:195
 #, kde-format
 msgid "Failed to connect to webseed"
-msgstr "Neizdevās savienoties tīmekļa došanai"
+msgstr "Neizdevās savienoties ar tīmekļa devēju"
 
 #: src/download/httpconnection.cpp:200
 #, kde-format
 msgid "Failed to resolve hostname of webseed"
-msgstr "Neizdevās atpazīt tīmekļa došanas resursdatora nosaukumu"
+msgstr "Neizdevās atrisināt tīmekļa devēja resursdatora nosaukumu"
 
 #: src/download/httpconnection.cpp:276
 #, kde-format
@@ -278,7 +278,7 @@ msgstr "Kļūda: pieprasījuma noildze"
 #: src/download/httpconnection.cpp:358
 #, kde-format
 msgid "Redirected without a new location."
-msgstr "Pārsūtīts bez jaunas vietas."
+msgstr "Pāradresēts bez jaunas atrašanās vietas."
 
 #: src/download/webseed.cpp:519
 #, kde-format
@@ -311,7 +311,7 @@ msgstr "Kļūda: %1"
 #: src/peer/peerid.cpp:314
 #, kde-format
 msgid "Unknown client"
-msgstr "Nepazīstama programma"
+msgstr "Nezināms klients"
 
 #: src/torrent/torrent.cpp:94 src/torrent/torrent.cpp:140
 #: src/torrent/torrent.cpp:145 src/torrent/torrent.cpp:161
@@ -330,7 +330,7 @@ msgstr "Kļūda, rakstot diskā. Vai tajā pietiek vietas?"
 #: src/torrent/torrentcontrol.cpp:484
 #, kde-format
 msgid "An error occurred while loading <b>%1</b>:<br/><b>%2</b>"
-msgstr "Ielādes laikā ir notikusi kļūda <b>%1</b>:<br/><b>%2</b>"
+msgstr "Ielādējot <b>%1</b>, notika kļūda:<br/><b>%2</b>"
 
 #: src/torrent/torrentcontrol.cpp:494
 #, kde-format
@@ -426,7 +426,7 @@ msgstr "Superdošana"
 #: src/tracker/httptracker.cpp:391
 #, kde-format
 msgid "Invalid response from tracker"
-msgstr "Nepareiza atbilde no sekotāja"
+msgstr "Nederīga atbilde no sekotāja"
 
 #: src/tracker/httptracker.cpp:261
 #, kde-format
@@ -442,12 +442,12 @@ msgstr "Nederīgs sekotāja URL"
 #: src/tracker/udptracker.cpp:329
 #, kde-format
 msgid "Timeout contacting tracker %1"
-msgstr "Noildze sazinoties ar sekotāju „%1“"
+msgstr "Noildze, sazinoties ar sekotāju „%1“"
 
 #: src/tracker/udptracker.cpp:352
 #, kde-format
 msgid "Unable to resolve hostname %1"
-msgstr "Neizdevās atrisināt datora nosaukumu „%1“"
+msgstr "Neizdevās atrisināt resursdatora nosaukumu „%1“"
 
 #: src/upnp/httprequest.cpp:39
 #, kde-format
@@ -496,7 +496,7 @@ msgstr "Neizdevās izveidot mapi „%1“"
 #: src/util/fileops.cpp:150
 #, kde-format
 msgid "Cannot symlink %1 to %2: %3"
-msgstr "Neizdevās saitēt „%1“ uz „%2“: %3"
+msgstr "Neizdevās izveidot simbolisko saiti no „%1“ uz „%2“: %3"
 
 #: src/util/fileops.cpp:163
 #, kde-format
@@ -536,7 +536,7 @@ msgstr "Neizdevās paplašināt datni: %1"
 #: src/util/fileops.cpp:383
 #, kde-format
 msgid "Cannot seek in file: %1"
-msgstr "Neizdevās meklēt datnē: %1"
+msgstr "Neizdevās atrast pozīciju datnē: %1"
 
 #: src/util/fileops.cpp:641
 #, kde-format
@@ -546,7 +546,7 @@ msgstr "Neizdevās atvērt datni „%1“: %2"
 #: src/util/functions.cpp:243
 #, kde-format
 msgid "%1/s"
-msgstr "%1/sek."
+msgstr "%1/s"
 
 #: src/util/functions.cpp:252
 #, kde-format
@@ -559,7 +559,7 @@ msgstr[2] "%1 dienu"
 #: src/util/logsystemmanager.cpp:18
 #, kde-format
 msgid "General"
-msgstr "Pamata"
+msgstr "Vispārīgi"
 
 #: src/util/logsystemmanager.cpp:19
 #, kde-format
@@ -579,7 +579,7 @@ msgstr "DHT"
 #: src/util/logsystemmanager.cpp:22
 #, kde-format
 msgid "Disk Input/Output"
-msgstr "Diska lasīšana/rakstīšana:"
+msgstr "Diska ievade/izvade"
 
 #: src/util/logsystemmanager.cpp:23
 #, kde-format
@@ -589,7 +589,7 @@ msgstr "µTP"
 #: src/util/signalcatcher.cpp:20
 #, kde-format
 msgid "Error when writing to disk"
-msgstr "Kļūda, lasot diskā"
+msgstr "Kļūda, rakstot diskā"
 
 #: src/util/signalcatcher.cpp:20
 #, kde-format
