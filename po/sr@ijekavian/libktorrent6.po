@@ -2,13 +2,14 @@
 # Slobodan Simic <slsimic@gmail.com>, 2007, 2008, 2009, 2010.
 # Chusslove Illich <caslav.ilic@gmx.net>, 2009, 2010, 2011, 2012, 2013.
 # Dalibor Djuric <daliborddjuric@gmail.com>, 2010, 2011.
+# Nemanja Hiršl <nemhirsl@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: libktorrent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-13 01:13+0000\n"
-"PO-Revision-Date: 2013-04-05 17:54+0200\n"
-"Last-Translator: Chusslove Illich <caslav.ilic@gmx.net>\n"
+"PO-Revision-Date: 2026-12-24 10:00+0100\n"
+"Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
 "Language: sr@ijekavian\n"
 "MIME-Version: 1.0\n"
@@ -23,10 +24,9 @@ msgstr ""
 "X-Generator: Lokalize 1.0\n"
 
 #: src/bcodec/bdecoder.cpp:36
-#, fuzzy, kde-format
-#| msgid "Decode error"
+#, kde-format
 msgid "Decode error: stack overflow"
-msgstr "Грешка декодирања"
+msgstr "Грешка декодирања: преливање стека"
 
 #: src/bcodec/bdecoder.cpp:48
 #, kde-format
@@ -213,7 +213,7 @@ msgstr "Неповезан"
 #: src/download/httpconnection.cpp:95
 #, kde-format
 msgid "Resolving proxy %1:%2"
-msgstr "Разрешавам прокси %1:%2"
+msgstr "Разрјешавам прокси %1:%2"
 
 #: src/download/httpconnection.cpp:99 src/download/httpconnection.cpp:113
 #, kde-format
@@ -223,7 +223,7 @@ msgstr "Недовољно системских ресурса"
 #: src/download/httpconnection.cpp:109
 #, kde-format
 msgid "Resolving hostname %1"
-msgstr "Разрешавам име домаћина %1"
+msgstr "Разрјешавам име домаћина %1"
 
 #: src/download/httpconnection.cpp:125 src/download/webseed.cpp:324
 #, kde-format
@@ -233,7 +233,7 @@ msgstr "Веза затворена"
 #: src/download/httpconnection.cpp:129
 #, kde-format
 msgid "Error: request failed: %1"
-msgstr "Грешка: неуспјешан захтев: %1"
+msgstr "Грешка: неуспјешан захтјев: %1"
 
 #: src/download/httpconnection.cpp:154 src/download/httpconnection.cpp:181
 #, kde-format
@@ -258,7 +258,7 @@ msgstr "Неуспјело повезивање на веб сијање"
 #: src/download/httpconnection.cpp:200
 #, kde-format
 msgid "Failed to resolve hostname of webseed"
-msgstr "Неуспјешно разрешавање имена домаћина за веб сијање"
+msgstr "Неуспјешно разрјешавање имена домаћина за веб сијање"
 
 #: src/download/httpconnection.cpp:276
 #, kde-format
@@ -466,7 +466,7 @@ msgid ""
 "Forwarding failed:\n"
 "Device does not have a WANIPConnection or WANPPPConnection."
 msgstr ""
-"Преусмеравање пропало:\n"
+"Преусмјеравање пропало:\n"
 "Уређај нема ни WANIPConnection ни WANPPPConnection."
 
 #: src/upnp/upnprouter.cpp:284
@@ -592,6 +592,3 @@ msgstr "Грешка при писању на диск"
 #, kde-format
 msgid "Error when reading from disk"
 msgstr "Грешка при читању са диска"
-
-#~ msgid "The directory %1 does not exist"
-#~ msgstr "Фасцикла %1 не постоји"
