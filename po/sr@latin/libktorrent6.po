@@ -2,13 +2,14 @@
 # Slobodan Simic <slsimic@gmail.com>, 2007, 2008, 2009, 2010.
 # Chusslove Illich <caslav.ilic@gmx.net>, 2009, 2010, 2011, 2012, 2013.
 # Dalibor Djuric <daliborddjuric@gmail.com>, 2010, 2011.
+# Nemanja Hiršl <nemhirsl@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: libktorrent\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-01 03:11+0000\n"
-"PO-Revision-Date: 2013-04-05 17:54+0200\n"
-"Last-Translator: Chusslove Illich <caslav.ilic@gmx.net>\n"
+"PO-Revision-Date: 2026-12-24 10:00+0100\n"
+"Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
 "Language: sr@latin\n"
 "MIME-Version: 1.0\n"
@@ -23,10 +24,9 @@ msgstr ""
 "X-Generator: Lokalize 1.0\n"
 
 #: src/bcodec/bdecoder.cpp:36
-#, fuzzy, kde-format
-#| msgid "Decode error"
+#, kde-format
 msgid "Decode error: stack overflow"
-msgstr "Greška dekodiranja"
+msgstr "Greška dekodiranja: prelivanje steka"
 
 #: src/bcodec/bdecoder.cpp:48
 #, kde-format
@@ -594,6 +594,3 @@ msgstr "Greška pri pisanju na disk"
 #, kde-format
 msgid "Error when reading from disk"
 msgstr "Greška pri čitanju sa diska"
-
-#~ msgid "The directory %1 does not exist"
-#~ msgstr "Fascikla %1 ne postoji"
